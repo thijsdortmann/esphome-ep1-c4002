@@ -1,0 +1,47 @@
+substitutions:
+  name: "everything-presence-one"
+  friendly_name: "Everything Presence One"
+  temperature_offset: "-3"
+  humidity_offset: "5"
+  temperature_update_interval: "60s"
+  illuminance_update_interval: "2s"
+  hidden_ssid: "false"
+  factory_reset_disabled: "true"
+  uart_target_output_disabled: "true"
+  uart_presence_output_disabled: "true"
+  log_level: "DEBUG"
+
+  device_config:
+    ethernet_enabled: false
+    co2_enabled: true
+    bluetooth_enabled: true
+    board_revision: "1.6"
+    # Not an upstream variant, so the base "Apply Update" button can't pull SEN0609 firmware onto this board.
+    sensor_variant: "c4002"
+    firmware_channel: "stable"
+    model: "everything-presence-one"
+
+# The base package's update actions need this id. There is no c4002 manifest upstream, so it never finds an update.
+update:
+  - platform: http_request
+    id: update_http_request
+    name: Everything Presence One Firmware
+    source: https://everythingsmarthome.github.io/everything-presence-one/everything-presence-one-ha-c4002-co2-ble-rev1-6-stable-manifest.json
+    disabled_by_default: true
+    update_interval: never  # bluetooth-base runs the check itself, with BLE paused
+
+packages:
+  device_base:
+    url: https://github.com/everythingsmarthome/everything-presence-one
+    ref: b6da95610e9afab14e2a4e43f927eed5218ca4b5
+    files: [common/everything-presence-one-base.yaml, common/bluetooth-base.yaml, common/modules/co2-rev1.5.yaml]
+  c4002: !include c4002.yaml
+
+# Rev 1.6: PIR without the internal pull-down, as in upstream's -rev1.6 configs.
+binary_sensor:
+  - platform: gpio
+    pin:
+      number: 33
+      mode: INPUT
+    name: PIR
+    id: !extend pir_motion_sensor

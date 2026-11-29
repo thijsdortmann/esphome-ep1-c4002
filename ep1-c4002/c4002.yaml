@@ -1,0 +1,98 @@
+# C4002 (DFRobot SEN0691) in the EP1 rev 1.5/1.6 SEN0609 header position: same VIN/GND/RX/TX/OUT order.
+# Replaces common/sen0609-common.yaml; keeps the `mmwave` and `mmwave_sensor` ids the base package uses.
+
+# Patched copy of DFRobot's component from https://github.com/cdjq/esphome @ 630396f (dev branch, not merged
+# upstream): replies are matched to their request and the detection range is read back after writing.
+# Local paths resolve from the main config's folder, so that folder must contain ep1-c4002/.
+external_components:
+  - source:
+      type: local
+      path: ep1-c4002/components
+    components: [dfrobot_c4002]
+
+uart:
+  id: uart_bus
+  tx_pin: GPIO14
+  rx_pin: GPIO13
+  baud_rate: 115200
+
+dfrobot_c4002:
+  id: c4002
+
+binary_sensor:
+  # OUT pin follows the "OUT Mode" select; Mode_3 = motion or presence.
+  - platform: gpio
+    name: mmWave
+    id: mmwave
+    device_class: occupancy
+    pin:
+      number: GPIO17
+
+switch:
+  # The base package turns this on at boot; the C4002 has no start/stop command.
+  - platform: template
+    id: mmwave_sensor
+    internal: true
+    optimistic: true
+  - platform: dfrobot_c4002
+    c4002_id: c4002
+    # The sensor's LED state can't be read back, so ESPHome remembers it and re-applies it at boot.
+    switch_out_led:
+      name: mmWave OUT LED
+      entity_category: config
+      restore_mode: RESTORE_DEFAULT_ON
+    switch_run_led:
+      name: mmWave RUN LED
+      entity_category: config
+      restore_mode: RESTORE_DEFAULT_ON
+    switch_factory_reset:
+      name: Factory Reset mmWave
+      entity_category: config
+      disabled_by_default: true
+    switch_environmental_calibration:
+      name: mmWave Environment Calibration
+      entity_category: config
+
+select:
+  - platform: dfrobot_c4002
+    c4002_id: c4002
+    operating_mode:
+      name: mmWave OUT Mode
+      options: [Mode_1, Mode_2, Mode_3]
+
+number:
+  - platform: dfrobot_c4002
+    c4002_id: c4002
+    min_range:
+      name: mmWave Minimum Distance
+    max_range:
+      name: mmWave Max Distance
+    target_disappeard_delay_time:
+      name: mmWave off latency
+
+sensor:
+  # The base's offset numbers call shtc3_sensor.update() while restoring at boot. Without the SEN0609
+  # entities that happens right before the SHTC3's own setup, and its ID read fails. Set it up first.
+  - id: !extend shtc3_sensor
+    setup_priority: 800
+  - platform: dfrobot_c4002
+    c4002_id: c4002
+    movement_distance:
+      name: mmWave Movement Distance
+      entity_category: diagnostic
+    existing_distance:
+      name: mmWave Presence Distance
+      entity_category: diagnostic
+    movement_speed:
+      name: mmWave Movement Speed
+      entity_category: diagnostic
+    target_status:
+      name: mmWave Target Status
+      entity_category: diagnostic
+
+text_sensor:
+  - platform: dfrobot_c4002
+    c4002_id: c4002
+    c4002_text_sensor:
+      name: mmWave Log
+      entity_category: diagnostic

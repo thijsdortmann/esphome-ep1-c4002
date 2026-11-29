@@ -1,0 +1,16 @@
+# Gitignore settings for ESPHome
+# This is an example and may include too much for your use-case.
+# You can modify this file to suit your needs.
+/.esphome/
+/secrets.yaml
+
+# Added by migrate.sh
+.DS_Store
+.env
+.env.*
+!.env.example
+secrets.yaml
+!secrets.example.yaml
+*.pem
+/.esphome/external_components/c71bbb87/
+/.esphome/packages/c1e4a23f/

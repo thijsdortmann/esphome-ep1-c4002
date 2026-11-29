@@ -1,0 +1,4 @@
+# Spare dev EP1 (rev 1.6, MAC suffix 625a78). The ceiling units' configs live in ESPHome Device Builder,
+# which has its own copy of ep1-c4002/: sync that folder there after changing it.
+packages:
+  ep1: !include ep1-c4002/everything-presence-one-c4002-ble-rev1.6.yaml
