@@ -6,7 +6,7 @@ substitutions:
   friendly_name: "Everything Presence One"
 
 packages:
-  ep1: github://thijsdortmann/presence-c4002/everything-presence-one-c4002-ble-rev1.6.yaml@main
+  ep1: github://thijsdortmann/esphome-ep1-c4002/everything-presence-one-c4002-ble-rev1.6.yaml@main
 
 wifi:
   ssid: !secret wifi_ssid

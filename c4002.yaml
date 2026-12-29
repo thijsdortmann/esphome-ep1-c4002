@@ -6,7 +6,7 @@
 external_components:
   - source:
       type: git
-      url: https://github.com/thijsdortmann/presence-c4002
+      url: https://github.com/thijsdortmann/esphome-ep1-c4002
       ref: main
     components: [dfrobot_c4002]
 
