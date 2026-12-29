@@ -2,12 +2,12 @@
 # Replaces common/sen0609-common.yaml; keeps the `mmwave` and `mmwave_sensor` ids the base package uses.
 
 # Patched copy of DFRobot's component from https://github.com/cdjq/esphome @ 630396f (dev branch, not merged
-# upstream): replies are matched to their request and the detection range is read back after writing.
-# Local paths resolve from the main config's folder, so that folder must contain ep1-c4002/.
+# upstream). See the README for what was changed.
 external_components:
   - source:
-      type: local
-      path: ep1-c4002/components
+      type: git
+      url: https://github.com/thijsdortmann/presence-c4002
+      ref: main
     components: [dfrobot_c4002]
 
 uart:

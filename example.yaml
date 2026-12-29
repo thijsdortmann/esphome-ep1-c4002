@@ -1,0 +1,13 @@
+# Everything Presence One rev 1.6 with a C4002, Bluetooth proxy on.
+# Without Bluetooth: everything-presence-one-c4002-rev1.6.yaml
+# With the CO2 module: everything-presence-one-c4002-ble-co2-rev1.6.yaml
+substitutions:
+  name: "everything-presence-one"
+  friendly_name: "Everything Presence One"
+
+packages:
+  ep1: github://thijsdortmann/presence-c4002/everything-presence-one-c4002-ble-rev1.6.yaml@main
+
+wifi:
+  ssid: !secret wifi_ssid
+  password: !secret wifi_password

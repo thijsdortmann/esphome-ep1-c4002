@@ -810,7 +810,7 @@ RecvPack C4002Component::recv_pack(uint8_t expect_type, uint8_t expect_cmd) {
   while (millis() - start < 500) {
     RecvPack rec_pack = this->recv_frame_();
     if (rec_pack.packType == expect_type) {
-      // ponytail: matched on reply type only; DFRobot's libraries never check that replies echo the command.
+      // Matched on reply type only; DFRobot's libraries never check that replies echo the command.
       // If this warning never shows up in practice, also require the command to match.
       if (rec_pack.dataHeader.cmd != expect_cmd)
         ESP_LOGW(TAG, "Reply for command 0x%02X carries 0x%02X", expect_cmd, rec_pack.dataHeader.cmd);
